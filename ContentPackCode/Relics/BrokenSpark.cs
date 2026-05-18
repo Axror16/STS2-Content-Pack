@@ -1,16 +1,16 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+﻿using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Orbs;
-using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace ContentPack.ContentPackCode.Relics;
 
+[Pool(typeof(SharedRelicPool))]
 public sealed class BrokenSpark() : ContentPackRelic
 {
     private bool _triggeredThisTurn;
@@ -21,7 +21,10 @@ public sealed class BrokenSpark() : ContentPackRelic
     CombatSide side,
     CombatState combatState)
   {
-    _triggeredThisTurn = false;
+    if (side == Owner.Creature.Side)
+    {
+      _triggeredThisTurn = false;
+    }
     return Task.CompletedTask;
   }
 
